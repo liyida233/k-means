@@ -2,7 +2,7 @@ package wif3011.kmean;
 
 public class SequentialKMeans {
     public KMeansResult run(double[][] data, int k, int maxIterations, double epsilon, long seed) {
-        long startTime = System.currentTimeMillis();
+        long startTime = System.nanoTime();
         int points = data.length;
         int dimensions = data[0].length;
         int[] labels = new int[points];
@@ -32,7 +32,7 @@ public class SequentialKMeans {
             centroids = newCentroids;
         }
 
-        long timeMs = System.currentTimeMillis() - startTime;
+        double timeMs = (System.nanoTime() - startTime) / 1_000_000.0;
         double sse = KMeansUtils.calculateSSE(data, labels, centroids);
         return new KMeansResult(centroids, labels, iteration, sse, timeMs);
     }

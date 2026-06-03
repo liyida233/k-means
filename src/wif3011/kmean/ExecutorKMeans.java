@@ -9,7 +9,7 @@ import java.util.concurrent.Future;
 
 public class ExecutorKMeans {
     public KMeansResult run(double[][] data, int k, int maxIterations, double epsilon, int threadCount, long seed) {
-        long startTime = System.currentTimeMillis();
+        long startTime = System.nanoTime();
         int points = data.length;
         int[] labels = new int[points];
         double[][] centroids = KMeansUtils.initialCentroids(data, k, seed);
@@ -43,7 +43,7 @@ public class ExecutorKMeans {
             executor.shutdown();
         }
 
-        long timeMs = System.currentTimeMillis() - startTime;
+        double timeMs = (System.nanoTime() - startTime) / 1_000_000.0;
         double sse = KMeansUtils.calculateSSE(data, labels, centroids);
         return new KMeansResult(centroids, labels, iteration, sse, timeMs);
     }

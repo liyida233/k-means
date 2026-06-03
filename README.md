@@ -19,8 +19,6 @@ src/wif3011/kmean/
   KMeansResult.java          Stores clustering result
   Benchmark.java             Runs performance experiments and writes CSV
   CheckCorrectness.java      Checks whether all versions produce similar results
-
-scripts/
 ```
 
 ## Compile
@@ -58,13 +56,14 @@ results/benchmark.csv
 Edit the arrays at the top of `src/wif3011/kmean/Benchmark.java`:
 
 ```java
-private static final int[] DATA_SIZES = {10000, 100000};
+private static final int[] DATA_SIZES = {10000, 100000, 1000000};
 private static final int[] DIMENSIONS = {2, 10};
 private static final int[] K_VALUES = {3, 5};
-private static final int[] THREADS = {2, 4};
+private static final int[] THREADS = {1, 2, 4, 8};
+private static final int RUNS = 5;
 ```
 
-For the final report, you can add `1000000` to `DATA_SIZES`, but it may take longer and need more memory.
+The current benchmark already includes `1000000` points in `DATA_SIZES`, so it may take a few minutes to finish.
 
 ## CSV Output
 

@@ -67,7 +67,7 @@ public class Benchmark {
             int dimension,
             int k) {
 
-        long totalTime = 0;
+        double totalTime = 0;
         double totalSse = 0;
         int totalIterations = 0;
 
@@ -87,7 +87,7 @@ public class Benchmark {
         }
 
         int avgIterations = totalIterations / RUNS;
-        long avgTime = totalTime / RUNS;
+        double avgTime = totalTime / RUNS;
         double avgSse = totalSse / RUNS;
 
         printAndSave(
@@ -110,7 +110,7 @@ public class Benchmark {
             int k,
             int threads) {
 
-        long totalTime = 0;
+        double totalTime = 0;
         double totalSse = 0;
         int totalIterations = 0;
 
@@ -131,7 +131,7 @@ public class Benchmark {
         }
 
         int avgIterations = totalIterations / RUNS;
-        long avgTime = totalTime / RUNS;
+        double avgTime = totalTime / RUNS;
         double avgSse = totalSse / RUNS;
 
         printAndSave(
@@ -154,7 +154,7 @@ public class Benchmark {
             int k,
             int threads) {
 
-        long totalTime = 0;
+        double totalTime = 0;
         double totalSse = 0;
         int totalIterations = 0;
 
@@ -175,7 +175,7 @@ public class Benchmark {
         }
 
         int avgIterations = totalIterations / RUNS;
-        long avgTime = totalTime / RUNS;
+        double avgTime = totalTime / RUNS;
         double avgSse = totalSse / RUNS;
 
         printAndSave(
@@ -198,7 +198,7 @@ public class Benchmark {
             int k,
             int threads,
             int iterations,
-            long timeMs,
+            double timeMs,
             double sse) {
 
         String line =
@@ -208,7 +208,7 @@ public class Benchmark {
                         k + "," +
                         threads + "," +
                         iterations + "," +
-                        timeMs + "," +
+                        String.format(Locale.US, "%.3f", timeMs) + "," +
                         String.format(Locale.US, "%.2f",
                                 KMeansUtils.usedMemoryMB()) + "," +
                         String.format(Locale.US, "%.2f",
